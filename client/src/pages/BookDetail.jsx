@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { API_URL } from "../api.js";
+import { useReadingList } from "../context/ReadingListContext.jsx";
 
 function BookDetail() {
   const { id } = useParams();
+  const { readingList, dispatch } = useReadingList();
   const [book, setBook] = useState(null);
   const [status, setStatus] = useState("loading"); // loading, notfound, error or success
 
@@ -83,6 +85,7 @@ function BookDetail() {
   }
 
   const available = book.availableCopies > 0;
+  const inList = readingList.some((item) => item.id === book.id);
   const coverColor = `hsl(${(book.genreId * 67) % 360} 45% 40%)`;
 
   return (
@@ -113,6 +116,28 @@ function BookDetail() {
           <span className={available ? "stock in-stock" : "stock out-of-stock"}>
             {available ? "Available to borrow" : "Currently unavailable"}
           </span>
+
+          <div className="detail-actions">
+            {inList ? (
+              <button
+                className="secondary"
+                onClick={() => dispatch({ type: "REMOVE_BOOK", payload: book.id })}
+              >
+                Remove from reading list
+              </button>
+            ) : (
+              <button
+                onClick={() =>
+                  dispatch({
+                    type: "ADD_BOOK",
+                    payload: { id: book.id, title: book.title, author: book.author },
+                  })
+                }
+              >
+                Add to reading list
+              </button>
+            )}
+          </div>
         </div>
       </article>
     </>

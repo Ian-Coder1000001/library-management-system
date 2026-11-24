@@ -303,3 +303,148 @@ a.book-card:hover {
     gap: 12px;
   }
 }
+
+/* ---------- navbar ---------- */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-links a {
+  color: #c9d6e8;
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-links a.active {
+  color: white;
+  font-weight: 600;
+  border-bottom: 2px solid white;
+}
+
+.count-badge {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: #f5b942;
+  color: #1f2933;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.greeting {
+  color: white;
+}
+
+/* ---------- buttons ---------- */
+button.secondary {
+  background-color: #e4e8ee;
+  color: #1f2933;
+}
+
+button.secondary:hover:not(:disabled) {
+  background-color: #d2d8e0;
+}
+
+button.danger {
+  background-color: #b42318;
+}
+
+button.danger:hover:not(:disabled) {
+  background-color: #8f1c13;
+}
+
+/* ---------- forms (login, register, booking) ---------- */
+.form-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: white;
+  border: 1px solid #e1e5ea;
+  border-radius: 10px;
+}
+
+.form-card h1 {
+  margin-top: 0;
+}
+
+.form-card .field {
+  margin-bottom: 16px;
+}
+
+.form-card input,
+.form-card select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c4cad4;
+  border-radius: 6px;
+  background-color: white;
+}
+
+.form-error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: #fdecea;
+  color: #b42318;
+}
+
+.form-success {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: #e6f4ea;
+  color: #1b7a43;
+}
+
+.form-hint {
+  margin-top: 20px;
+  color: #52606d;
+}
+
+/* ---------- reading list ---------- */
+.list-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reading-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.reading-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: white;
+  border: 1px solid #e1e5ea;
+  border-radius: 10px;
+}
+
+.detail-actions {
+  margin-top: 16px;
+}
