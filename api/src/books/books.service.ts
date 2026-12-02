@@ -98,6 +98,15 @@ export class BooksService {
   async remove(id: number) {
     await this.findOne(id);
     // reviews point to the book, so they have to go first
+
+
+    const history = await this.prisma.borrowRequest.count({ where: { bookId: id } });
+if (history > 0) {
+  throw new ConflictException("This book has borrow history and cannot be deleted");
+}
+
+
+
     const [, deleted] = await this.prisma.$transaction([
       this.prisma.review.deleteMany({ where: { bookId: id } }),
       this.prisma.book.delete({ where: { id } }),
