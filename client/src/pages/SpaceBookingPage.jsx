@@ -1,25 +1,37 @@
-import { useState } from "react";
-
-// Hardcoded for now. The real list comes from the backend next week.
-const SPACES = [
-  { id: "1", name: "Room A (4 seats)" },
-  { id: "2", name: "Room B (8 seats)" },
-  { id: "3", name: "Quiet study pod (1 seat)" },
-];
+import { useState, useEffect } from "react";
+import { getJson, postJson } from "../api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function SpaceBookingPage() {
+  const { token } = useAuth();
+  const [spaces, setSpaces] = useState([]);
   const [form, setForm] = useState({ spaceId: "", date: "", startTime: "", endTime: "" });
   const [error, setError] = useState("");
   const [confirmation, setConfirmation] = useState("");
+  const [sending, setSending] = useState(false);
 
   // today as YYYY-MM-DD, so the date picker blocks past days
   const [today] = useState(() => new Date().toLocaleDateString("en-CA"));
+
+  useEffect(() => {
+    let ignore = false;
+    getJson("/spaces")
+      .then((data) => {
+        if (!ignore) setSpaces(data);
+      })
+      .catch((err) => {
+        if (!ignore) setError(err.message);
+      });
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setConfirmation("");
@@ -37,12 +49,28 @@ function SpaceBookingPage() {
       return;
     }
 
-    // Next week this will be sent to the API. For now we only show a summary.
-    const space = SPACES.find((s) => s.id === form.spaceId);
-    setConfirmation(
-      `Request ready: ${space.name} on ${form.date} from ${form.startTime} to ${form.endTime}. ` +
-        "It will be sent to the library once the booking server is connected."
-    );
+    setSending(true);
+    try {
+      const booking = await postJson(
+        "/bookings",
+        {
+          spaceId: Number(form.spaceId),
+          date: form.date,
+          startTime: form.startTime,
+          endTime: form.endTime,
+        },
+        token
+      );
+      setConfirmation(
+        `Booked! ${booking.space.name} on ${booking.date} from ${booking.startTime} to ${booking.endTime}.`
+      );
+      setForm({ spaceId: "", date: "", startTime: "", endTime: "" });
+    } catch (err) {
+      // for example: "This space is already booked for that time"
+      setError(err.message);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -65,9 +93,9 @@ function SpaceBookingPage() {
           <span>Study space</span>
           <select name="spaceId" value={form.spaceId} onChange={handleChange}>
             <option value="">Select a study space</option>
-            {SPACES.map((space) => (
+            {spaces.map((space) => (
               <option key={space.id} value={space.id}>
-                {space.name}
+                {space.name} ({space.capacity} {space.capacity === 1 ? "seat" : "seats"})
               </option>
             ))}
           </select>
@@ -88,7 +116,9 @@ function SpaceBookingPage() {
           <input type="time" name="endTime" value={form.endTime} onChange={handleChange} />
         </label>
 
-        <button type="submit">Request booking</button>
+        <button type="submit" disabled={sending}>
+          {sending ? "Booking..." : "Request booking"}
+        </button>
       </form>
     </div>
   );
