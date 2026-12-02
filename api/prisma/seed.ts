@@ -89,7 +89,21 @@ async function main() {
     },
   });
 
-  console.log(`Seeded ${genres.length} genres, ${books.length} books and 2 users.`);
+  // study spaces that can be booked
+  const spaces = [
+    { name: "Room A", capacity: 4 },
+    { name: "Room B", capacity: 8 },
+    { name: "Quiet study pod", capacity: 1 },
+  ];
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: { capacity: space.capacity },
+      create: space,
+    });
+  }
+
+  console.log(`Seeded ${genres.length} genres, ${books.length} books, 2 users and ${spaces.length} spaces.`);
 }
 
 main()
