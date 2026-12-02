@@ -1,15 +1,19 @@
 // The address of the NestJS backend, read from client/.env
 export const API_URL = import.meta.env.VITE_API_URL;
 
-// Sends a POST request with JSON. Returns the answer, or throws an Error
+// One function does every request. It returns the answer, or throws an Error
 // with a message that is safe to show on the page.
-export async function postJson(path, body) {
+async function request(method, path, body, token) {
+  const headers = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   let res;
   try {
     res = await fetch(`${API_URL}${path}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
     throw new Error("Could not reach the server. Is it running?");
@@ -26,6 +30,12 @@ export async function postJson(path, body) {
     if (res.status === 429) {
       throw new Error("Too many attempts. Please wait a minute and try again.");
     }
+    if (res.status === 401 && token) {
+      throw new Error("Your session has expired. Please log in again.");
+    }
+    if (res.status === 403) {
+      throw new Error("You do not have permission to do that.");
+    }
     // Nest sends either one message or a list of validation messages
     const message = Array.isArray(data?.message) ? data.message.join(". ") : data?.message;
     throw new Error(message || "Something went wrong. Please try again.");
@@ -33,3 +43,7 @@ export async function postJson(path, body) {
 
   return data;
 }
+
+export const getJson = (path, token) => request("GET", path, undefined, token);
+export const postJson = (path, body, token) => request("POST", path, body, token);
+export const patchJson = (path, body, token) => request("PATCH", path, body, token);

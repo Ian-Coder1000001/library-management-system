@@ -448,3 +448,78 @@ button.danger:hover:not(:disabled) {
 .detail-actions {
   margin-top: 16px;
 }
+
+/* ---------- tables, statuses and small buttons (borrowing and bookings) ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border: 1px solid #e1e5ea;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e1e5ea;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background-color: #f0f3f8;
+  font-size: 0.85rem;
+}
+
+.table .author {
+  font-size: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button.small {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: #e4e7ec;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-requested { background-color: #fff3cd; color: #7a5b00; }
+.status-approved { background-color: #d9e8ff; color: #1f4a99; }
+.status-borrowed { background-color: #d5f1e0; color: #1b7a43; }
+.status-returned { background-color: #e4e7ec; color: #3e4c59; }
+.status-overdue { background-color: #fdecea; color: #b42318; }
+.status-cancelled { background-color: #eceff3; color: #7b8794; }
+.status-confirmed { background-color: #d5f1e0; color: #1b7a43; }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.result-list {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.result-list li {
+  margin: 0;
+}
