@@ -47,3 +47,4 @@ async function request(method, path, body, token) {
 export const getJson = (path, token) => request("GET", path, undefined, token);
 export const postJson = (path, body, token) => request("POST", path, body, token);
 export const patchJson = (path, body, token) => request("PATCH", path, body, token);
+export const deleteJson = (path, token) => request("DELETE", path, undefined, token);
