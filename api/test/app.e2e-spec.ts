@@ -1,29 +1,19 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
-import request from 'supertest';
-import { App } from 'supertest/types';
-import { AppModule } from './../src/app.module.js';
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { createTestApp } from "./helpers/test-app.js";
 
-describe('AppController (e2e)', () => {
-  let app: INestApplication<App>;
+describe("App (e2e)", () => {
+  let ctx: Awaited<ReturnType<typeof createTestApp>>;
 
-  beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-
-    app = moduleFixture.createNestApplication();
-    await app.init();
+  beforeAll(async () => {
+    ctx = await createTestApp();
+  });
+  afterAll(async () => {
+    await ctx.app.close();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
-  });
-
-  afterEach(async () => {
-    await app.close();
+  it("GET / answers (used as a health check by the host)", async () => {
+    const res = await ctx.http.get("/");
+    expect(res.status).toBe(200);
+    expect(res.text).toBe("Hello World!");
   });
 });

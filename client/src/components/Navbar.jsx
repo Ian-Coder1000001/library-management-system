@@ -33,6 +33,7 @@ function Navbar() {
 
           {user?.role === "LIBRARIAN" && (
             <>
+              <NavLink to="/admin/books">Manage books</NavLink>
               <NavLink to="/admin/borrow-requests">Manage requests</NavLink>
               <NavLink to="/admin/bookings">Manage bookings</NavLink>
             </>

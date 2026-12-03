@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { Link } from "react-router-dom";
 import SearchBar from "../components/SearchBar.jsx";
 import GenreFilter from "../components/GenreFilter.jsx";
 import BookGrid from "../components/BookGrid.jsx";
@@ -28,7 +29,16 @@ function HomePage() {
 
   return (
     <>
-      <h1>Browse books</h1>
+      <section className="hero">
+        <h1>Learning is for everyone</h1>
+        <p>
+          Find a book, add it to your reading list, borrow it, or book a quiet space to study. This
+          library supports{" "}
+          <Link to="/about">UN Sustainable Development Goal 4: Quality Education</Link>.
+        </p>
+      </section>
+
+      <h2>Browse the catalog</h2>
 
       <div className="controls">
         <SearchBar onSearch={handleSearch} />

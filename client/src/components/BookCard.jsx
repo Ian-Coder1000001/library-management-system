@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import StarRating from "./StarRating.jsx";
 
 function BookCard({ book }) {
   const available = book.availableCopies > 0;
@@ -12,6 +13,11 @@ function BookCard({ book }) {
       </div>
       <h3>{book.title}</h3>
       <p className="author">{book.author}</p>
+      {book.reviewCount > 0 && (
+        <div className="card-rating">
+          <StarRating value={book.averageRating} /> <span>({book.reviewCount})</span>
+        </div>
+      )}
       <div className="card-footer">
         <span className="badge">{book.genre?.name}</span>
         <span className={available ? "stock in-stock" : "stock out-of-stock"}>

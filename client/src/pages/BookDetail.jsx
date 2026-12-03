@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { API_URL } from "../api.js";
 import { useReadingList } from "../context/ReadingListContext.jsx";
+import ReviewsSection from "../components/ReviewsSection.jsx";
+import StarRating from "../components/StarRating.jsx";
 
 function BookDetail() {
   const { id } = useParams();
@@ -99,6 +101,12 @@ function BookDetail() {
         <div className="detail-info">
           <h1>{book.title}</h1>
           <p className="author">by {book.author}</p>
+          {book.reviewCount > 0 && (
+            <p>
+              <StarRating value={book.averageRating} /> {book.averageRating} ({book.reviewCount}{" "}
+              {book.reviewCount === 1 ? "review" : "reviews"})
+            </p>
+          )}
 
           <dl>
             <dt>Genre</dt>
@@ -140,6 +148,8 @@ function BookDetail() {
           </div>
         </div>
       </article>
+
+      <ReviewsSection bookId={book.id} />
     </>
   );
 }

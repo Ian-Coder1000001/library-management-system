@@ -8,6 +8,7 @@ import { AuthModule } from "./auth/auth.module.js";
 import { UsersModule } from "./users/users.module.js";
 import { BorrowRequestsModule } from "./borrow-requests/borrow-requests.module.js";
 import { BookingsModule } from "./bookings/bookings.module.js";
+import { ReviewsModule } from "./reviews/reviews.module.js";
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { BookingsModule } from "./bookings/bookings.module.js";
     UsersModule,
     BorrowRequestsModule,
     BookingsModule,
+    ReviewsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

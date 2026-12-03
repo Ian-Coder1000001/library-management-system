@@ -7,6 +7,7 @@ import {
 import { PrismaService } from "../prisma/prisma.service.js";
 import { CreateBookDto } from "./dto/create-book.dto.js";
 import { UpdateBookDto } from "./dto/update-book.dto.js";
+import { averageRating } from "../reviews/rating.js";
 
 @Injectable()
 export class BooksService {
@@ -21,6 +22,7 @@ export class BooksService {
       throw new BadRequestException("genreId must be a number");
     }
 
+    // sort by author if asked, otherwise by title
     const orderBy = sort === "author" ? { author: "asc" as const } : { title: "asc" as const };
 
     const where = {
@@ -36,7 +38,7 @@ export class BooksService {
     const [books, total] = await this.prisma.$transaction([
       this.prisma.book.findMany({
         where,
-        include: { genre: true },
+        include: { genre: true, reviews: { select: { rating: true } } },
         orderBy,
         skip: (pageNumber - 1) * pageSize,
         take: pageSize,
@@ -45,7 +47,7 @@ export class BooksService {
     ]);
 
     return {
-      data: books,
+      data: books.map((book: BookWithReviews) => this.withRating(book)),
       page: pageNumber,
       limit: pageSize,
       total: total,
@@ -56,10 +58,10 @@ export class BooksService {
   async findOne(id: number) {
     const book = await this.prisma.book.findUnique({
       where: { id },
-      include: { genre: true },
+      include: { genre: true, reviews: { select: { rating: true } } },
     });
     if (!book) throw new NotFoundException(`Book ${id} not found`);
-    return book;
+    return this.withRating(book);
   }
 
   async create(dto: CreateBookDto) {
@@ -97,21 +99,29 @@ export class BooksService {
 
   async remove(id: number) {
     await this.findOne(id);
-    // reviews point to the book, so they have to go first
 
-
+    // a book with borrow history must stay, because the history points to it
     const history = await this.prisma.borrowRequest.count({ where: { bookId: id } });
-if (history > 0) {
-  throw new ConflictException("This book has borrow history and cannot be deleted");
-}
+    if (history > 0) {
+      throw new ConflictException("This book has borrow history and cannot be deleted");
+    }
 
-
-
+    // reviews point to the book, so they have to go first
     const [, deleted] = await this.prisma.$transaction([
       this.prisma.review.deleteMany({ where: { bookId: id } }),
       this.prisma.book.delete({ where: { id } }),
     ]);
     return deleted;
+  }
+
+  // swaps the list of reviews for the average rating and the number of reviews
+  private withRating<T extends { reviews?: { rating: number }[] }>(book: T) {
+    const { reviews = [], ...rest } = book;
+    return {
+      ...rest,
+      averageRating: averageRating(reviews.map((review) => review.rating)),
+      reviewCount: reviews.length,
+    };
   }
 
   private async checkGenreExists(genreId: number) {
@@ -124,3 +134,5 @@ if (history > 0) {
     if (existing) throw new ConflictException("A book with that ISBN already exists");
   }
 }
+
+type BookWithReviews = { reviews?: { rating: number }[] };

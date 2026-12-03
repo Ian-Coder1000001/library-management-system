@@ -523,3 +523,169 @@ button.small {
 .result-list li {
   margin: 0;
 }
+
+/* ---------- reviews and star ratings ---------- */
+.stars {
+  color: #f5a623;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.card-rating {
+  font-size: 0.85rem;
+  color: #52606d;
+}
+
+.reviews {
+  margin-top: 32px;
+}
+
+.rating-summary {
+  font-size: 1.05rem;
+}
+
+.review-form {
+  max-width: 520px;
+  margin: 16px 0 24px;
+  padding: 16px;
+  background-color: white;
+  border: 1px solid #e1e5ea;
+  border-radius: 10px;
+}
+
+.review-form h3 {
+  margin-top: 0;
+}
+
+.review-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #c4cad4;
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+}
+
+.star-input {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+button.star {
+  padding: 0 4px;
+  background: none;
+  color: #c4cad4;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+button.star.on {
+  color: #f5a623;
+}
+
+button.star:hover:not(:disabled) {
+  background: none;
+  color: #f5a623;
+}
+
+.review-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.review {
+  padding: 14px 16px;
+  background-color: white;
+  border: 1px solid #e1e5ea;
+  border-radius: 10px;
+}
+
+.review p {
+  margin: 8px 0;
+}
+
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-card.wide {
+  max-width: 560px;
+  margin: 0 0 24px;
+}
+
+/* ---------- hero, footer and about page (SDG 4) ---------- */
+.hero {
+  margin-bottom: 28px;
+  padding: 32px 28px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1f3a5f, #2f6fd6);
+  color: white;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.hero p {
+  max-width: 640px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.hero a {
+  color: #ffe08a;
+}
+
+.sdg-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #c5192d;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.site-footer {
+  margin-top: 24px;
+  padding: 20px 0;
+  background-color: #1f3a5f;
+  color: #c9d6e8;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.site-footer a {
+  color: white;
+}
+
+.about {
+  max-width: 760px;
+}
+
+.about-list {
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 22px 18px;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+}
