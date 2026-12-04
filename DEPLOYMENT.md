@@ -45,7 +45,7 @@ The order matters: the database first, then the API, then the website, and final
    | `NODE_VERSION` | the version from `node -v` on the development machine |
    | `CLIENT_URL` | added in step 4, after the website exists |
 
-4. Deploy. When the log says `Nest application successfully started`, open `https://YOUR-API.onrender.com/spaces`. It should show the 3 study spaces.
+4. Deploy. When the log says `Nest application successfully started`, open `https://library-api-6yij.onrender.com/spaces`. It should show the 3 study spaces.
 
 Why the build command looks like this:
 - `npm install --include=dev` makes sure the build tools (the Nest CLI and TypeScript) are installed, because Render skips dev dependencies by default.
@@ -69,7 +69,7 @@ The API reads the allowed website from `CLIENT_URL` (in `api/src/main.ts`). Whil
 
 ## 5. Checks after deploying
 
-- [ ] `https://YOUR-API.onrender.com/spaces` shows JSON
+- [ ] `https://library-api-6yij.onrender.com/spaces` shows JSON
 - [ ] The website loads books, and the genre filter and search work
 - [ ] Refreshing `/books/1` on the website does not give a 404
 - [ ] Logging in as the patron and as the librarian works (the browser console has no CORS error)
@@ -103,6 +103,8 @@ These are real problems met during development, and how they were fixed:
 
 ## Issues hit during the live deployment
 
-*Add here any problem you ran into while deploying (what you saw, the cause, and the fix). If everything worked first time, say so in one line.*
+**The website showed a CORS error and no books loaded.**
 
-- (add yours)
+- **What I saw:** the browser console said the request was blocked by CORS policy, and the requests were going to an address with two slashes (`.../` then `/genres`) that answered 404.
+- **Cause:** the `VITE_API_URL` setting on Vercel ended with a slash. The API has no route for a double-slash path, so it answered 404, and the browser reports that reply as a CORS error because the reply has no CORS header.
+- **Fix:** I removed the slash from the setting and redeployed. Vite reads the setting when it builds the site, so changing it does nothing until the site is rebuilt. I also changed `client/src/api.js` to remove any slash at the end of the address, so this cannot happen again.
