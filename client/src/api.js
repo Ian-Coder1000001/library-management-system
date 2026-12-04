@@ -1,5 +1,8 @@
 // The address of the NestJS backend, read from client/.env
-export const API_URL = import.meta.env.VITE_API_URL;
+// export const API_URL = import.meta.env.VITE_API_URL;
+
+// any slash at the end of the address is removed, so "https://api.com/" and "https://api.com" both work
+export const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 // One function does every request. It returns the answer, or throws an Error
 // with a message that is safe to show on the page.
