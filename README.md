@@ -8,7 +8,7 @@ A full-stack library system that helps people find and borrow books, keep a read
 
 - Website: https://library-management-systeme.vercel.app
 - API: https://library-api-6yij.onrender.com (try `/spaces`)
-- Demo video (5 to 7 minutes): YOUR-VIDEO-LINK
+- Demo video (5 to 7 minutes): https://www.youtube.com/watch?v=l__T04-p4pQ
 
 The API is on a free plan and goes to sleep when nobody uses it. The first request after a break can take about a minute.
 
